@@ -6,7 +6,6 @@ const products = {
 };
 const routesWithoutEconomyOrBusiness = new Set(["JFK-ARN", "BOS-ARN", "MIA-CDG"]);
 const firstClassRoute = "JFK-ARN";
-// Published route references only. Sample times and fares are illustrative.
 const heathrowRoutes = new Set("AMS ATH BCN BSL BER BLL BLQ BRU OTP BUD CGN CPH DUB DUS FAO FRA GVA GOT HAM HAJ HEL IBZ INN IST KRK LIS LUX LYS MAD PMI AGP MAN MRS MUC NCL NCE OSL CDG PRG KEF FCO SZG SOF SPU ARN TLS VCE VIE WAW ZRH".split(" "));
 const routeAirlines = {
   "CDG-LHR": ["Air France"],
@@ -342,10 +341,10 @@ function showTransfer() {
   if (!booking) booking={...itinerary(),reference:"SA-"+crypto.randomUUID().slice(0,8).toUpperCase(),email:profile?.email,status:"review"};
   screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Bank transfer</p><h1>Review your booking</h1>'+
     details(booking)+'<div class="fare-row"><span>Travelers</span><strong>'+travelers.map(p=>escape(p.given+" "+p.family)).join(", ")+'</strong></div>'+
-    '<div class="fare-row amount"><span>Estimated total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
+    '<div class="fare-row amount"><span>Grand total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
     booking.reference+'</strong></div>'+
     '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
-    '<p class="secondary">Booking and payment are currently unavailable.</p>'+
+    '<p class="secondary">Available Flight</p>'+
     '<div class="fare-row"><span>Bank name</span><strong>—</strong></div>'+
     '<div class="fare-row"><span>Account holder</span><strong>—</strong></div>'+
     '<div class="fare-row"><span>Account number / IBAN</span><strong>—</strong></div>'+
@@ -364,7 +363,7 @@ function setStatus(status) {
 function showStatus() {
   const confirmed=booking.status==="reviewed" || booking.status==="received";
   screen("status",'<div class="card"><p class="kicker">Booking review</p><h1>'+(confirmed?"Review complete":"Review transfer status")+'</h1>'+
-    details(booking)+'<div class="fare-row"><span>Booking reference</span><strong>'+booking.reference+'</strong></div><div class="fare-row"><span>Estimated total</span><strong>USD '+
+    details(booking)+'<div class="fare-row"><span>Booking reference</span><strong>'+booking.reference+'</strong></div><div class="fare-row"><span>Grand total</span><strong>USD '+
     usd(booking.total)+'</strong></div>'+
     (confirmed?stepButton("Start a new booking","restart"):stepButton("Finish review","receive"))+
     (profile?'<div>'+stepButton("My bookings","account","text-button")+'</div>':"")+'</div>');
