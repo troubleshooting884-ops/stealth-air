@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Plan a private flight across Europe with Stealth Air.">
-<title>Stealth Air · Private flights across Europe</title><link rel="stylesheet" href="style.css">
+<meta name="description" content="Plan travel across Europe and the United States with Stealth Air.">
+<title>Stealth Air · Flights across Europe and the United States</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="wrap mast"><a class="brand" href="./" aria-label="Stealth Air home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Stealth Air</a><nav aria-label="Main navigation"><a id="dest-link" href="#destinations">Destinations</a><button id="account" type="button">Sign in / Sign up</button></nav></div></header>
 <main>
 <section id="finder">
-  <div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="kicker"><span></span> Private aviation across Europe</p><h1>Europe, on <span>your terms.</span></h1><p class="lede">Fly Economy or Business across Europe, or book an entire aircraft for your group.</p></div></div></div>
+  <div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="kicker"><span></span> Europe and the United States</p><h1>Travel on <span>your terms.</span></h1><p class="lede">Explore Economy, Business and First Class flights across Europe and the US, or plan private travel for your group.</p></div></div></div>
   <div class="wrap workarea">
     <form id="search" class="search card">
       <div class="card-head"><h2>Plan your flight</h2><span class="meta">One way · USD</span></div>
@@ -25,15 +25,16 @@
     <section class="services" aria-labelledby="services-title">
       <h2 id="services-title">Choose how you fly</h2>
       <div class="service-grid">
-        <article><h3>Economy</h3><p>Book seats on a scheduled European flight.</p><button class="outline" type="button" data-service="economy">Find Economy flights</button></article>
+        <article><h3>Economy</h3><p>Explore standard seats on scheduled flights.</p><button class="outline" type="button" data-service="economy">Find Economy flights</button></article>
         <article><h3>Business</h3><p>Choose a premium cabin on a scheduled flight.</p><button class="outline" type="button" data-service="business">Find Business flights</button></article>
+        <article><h3>First Class</h3><p>Explore the New York to Stockholm itinerary.</p><button class="outline" type="button" data-service="first">Find First Class flights</button></article>
         <article><h3>Private Jet</h3><p>An entire aircraft for personal trips and executive travel.</p><button class="outline" type="button" data-service="jet">Plan a private jet flight</button></article>
         <article><h3>Charter</h3><p>Dedicated aircraft for group travel, events, or team itineraries.</p><button class="outline" type="button" data-service="charter">Plan a charter</button></article>
       </div>
     </section>
-    <section id="destinations" aria-labelledby="cities-title"><div class="rowtitle"><h2 id="cities-title">Explore European destinations</h2></div><div class="destination-filters">
+    <section id="destinations" aria-labelledby="cities-title"><div class="rowtitle"><h2 id="cities-title">Explore destinations</h2></div><div class="destination-filters">
       <label>Search destinations<input type="search" id="city-search" placeholder="City, country or airport code"></label>
-      <label>Country or territory<select id="country"><option value="">All of Europe</option></select></label>
+      <label>Country or territory<select id="country"><option value="">All destinations</option></select></label>
     </div>
     <p class="secondary" id="catalog-count" role="status"></p>
     <div class="routes" id="routes"></div>
@@ -43,7 +44,7 @@
 </section>
 <section class="wrap flow" id="flow" tabindex="-1" hidden></section>
 </main>
-<footer><div class="wrap footer"><b>Stealth Air</b><span>Sample itineraries and transfers are simulated</span></div></footer>
+<footer><div class="wrap footer"><b>Stealth Air</b></div></footer>
 <dialog id="airport-dialog" aria-labelledby="airport-title">
   <div class="airport-dialog-head"><h2 id="airport-title">Choose an airport</h2><form method="dialog"><button class="outline airport-close">Close</button></form></div>
   <label>Search airports<input type="search" id="airport-query" placeholder="City, airport name or code" autofocus></label>
