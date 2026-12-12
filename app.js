@@ -323,17 +323,17 @@ function showTravelers() {
 }
 function showTransfer() {
   if (!booking) booking={...itinerary(),reference:"DEMO-"+crypto.randomUUID().slice(0,8).toUpperCase(),email:profile?.email,status:"review"};
-  screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Bank transfer</p><h1>Review your booking</h1>'+
+  screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Simulated bank transfer</p><h1>Review your booking</h1>'+
     details(booking)+'<div class="fare-row"><span>Travelers</span><strong>'+travelers.map(p=>escape(p.given+" "+p.family)).join(", ")+'</strong></div>'+
     '<div class="fare-row amount"><span>Sample total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
     booking.reference+'</strong></div>'+
     '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
-    '<p class="secondary">Bank transfer is currently unavailable.</p>'+
-    '<div class="fare-row"><span>Bank name</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Account holder</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Account number / IBAN</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Routing number / SWIFT</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
+    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account Name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>Bank Address</span><strong>345 Main St, Buffalo, NY 14203</strong></div></section>'+
     '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Awaiting your transfer</span></div>'+
     stepButton("I’ve sent the transfer","send")+'</div>');
 }
