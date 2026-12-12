@@ -123,7 +123,23 @@ $("flightdate").value=dateOffset(7);
 $("products").innerHTML=Object.entries(products).map(([key,[label]],i)=>
   '<label><input type="radio" name="product" value="'+key+'"'+(i===0?" checked":"")+'><span>'+label+'</span></label>').join("");
 function updateTravelerOptions() {
-  const service = document.querySelector('input[name="product"]:checked').value;
+  const firstClassRouteSelected =
+    $("origin").value === "JFK" && $("destination").value === "ARN";
+
+  const cabinOptions = $("search").elements.product;
+
+  for (const option of cabinOptions) {
+    const isEconomyOrBusiness =
+      option.value === "economy" || option.value === "business";
+
+    option.disabled = firstClassRouteSelected && isEconomyOrBusiness;
+  }
+
+  if (firstClassRouteSelected && ["economy", "business"].includes(cabinOptions.value)) {
+    cabinOptions.value = "first";
+  }
+
+  const service = cabinOptions.value;
   const capacity = products[service][2];
   const field = $("travelers");
   const count = Math.min(Number(field.value) || 1, capacity);
@@ -204,8 +220,9 @@ function home() {
   $("flow").hidden=true;
 }
 function resetResults() {
-  $("route-error").hidden=true;
-  $("results").hidden=true;
+  updateTravelerOptions();
+  $("route-error").hidden = true;
+  $("results").hidden = true;
 }
 $("search").addEventListener("change",event=>{
   if (event.target.name==="product") updateTravelerOptions();
