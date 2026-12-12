@@ -362,10 +362,12 @@ function showTransfer() {
     booking.reference+'</strong></div>'+
     '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
     '<p class="secondary">Available Flight</p>'+
-    '<div class="fare-row"><span>Bank name</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Account holder</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Account number / IBAN</span><strong>—</strong></div>'+
-    '<div class="fare-row"><span>Routing number / SWIFT</span><strong>—</strong></div>'+
+    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
     '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
     '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Review transfer details</span></div>'+
     stepButton("Continue","send")+'</div>');
