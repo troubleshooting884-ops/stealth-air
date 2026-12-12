@@ -326,12 +326,12 @@ function showTransfer() {
     '<div class="fare-row amount"><span>Sample total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
     booking.reference+'</strong></div>'+
     '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
-    '<p class="secondary">Payment details are pending. Do not send money using these placeholders.</p>'+
-    '<div class="fare-row"><span>Bank name</span><strong>To be provided</strong></div>'+
-    '<div class="fare-row"><span>Account holder</span><strong>To be provided</strong></div>'+
-    '<div class="fare-row"><span>Account number / IBAN</span><strong>To be provided</strong></div>'+
-    '<div class="fare-row"><span>Routing number / SWIFT</span><strong>To be provided</strong></div>'+
-    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
+    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account Name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>Bank Address</span><strong>345 Main St, Buffalo, NY 14203</strong></div></section>'+
     '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Awaiting your transfer</span></div>'+
     stepButton("I’ve sent the transfer","send")+'</div>');
 }
