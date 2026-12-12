@@ -331,10 +331,9 @@ function details(data) {
 }
 const itinerary = () => ({...trip,time:selected.time,total:selected.total,airline:selected.airline});
 function showChoice() {
-  screen("choice",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">Booking</p><h1>How would you like to continue?</h1>'+
-    details(itinerary())+'<div class="choice-actions">'+stepButton("Continue as guest","guest")+stepButton("Sign in","signin-book","outline")+
-    stepButton("Sign up","signup-book","outline")+'</div></div>');
+  showTravelers();
 }
+
 function showAuth(signUp, inBooking) {
   const label=signUp?"Sign up":"Sign in";
   screen("auth",stepButton("Back",inBooking?"choice":"home","text-button")+'<div class="card"><p class="kicker">Account</p><h1>'+label+'</h1>'+
