@@ -8,11 +8,12 @@ Serve this folder as a static site with index.html at the web root. Keep the Jav
 
 - Includes 12 European airports and six US airports. The airport catalog uses OurAirports data.
 - The default search is London Heathrow to Paris Charles de Gaulle in Economy. To see the First Class reference itinerary, search New York JFK to Stockholm Arlanda and select First Class. Its fare is USD 2,879 per traveler, one way.
+- Economy and Business are marked unavailable on New York JFK → Stockholm Arlanda, Boston → Stockholm Arlanda, and Miami → Paris Charles de Gaulle. The list is configured in routesWithoutEconomyOrBusiness. The New York results offer a direct switch to First Class.
 - Flight results use local reference fares and departure times. This build has no external inventory link.
 
 ## Booking flow
 
-Search → select itinerary → guest or sign in/sign up → travelers → bank transfer → pending → confirmation. The current payment and ticketing steps are previews and the bank fields are placeholders.
+Search → select itinerary → guest or sign in/sign up → travelers → bank transfer → status review → review complete. Checkout shows one availability notice. The bank fields are placeholders and review completion does not confirm receipt of funds or issue a ticket.
 
 ## Integration points
 

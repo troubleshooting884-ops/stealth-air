@@ -4,6 +4,8 @@ const products = {
   first: ["First Class", null, 6, false],
   jet: ["Private Jet", 5400, 8, true], charter: ["Charter", 7800, 19, true],
 };
+const routesWithoutEconomyOrBusiness = new Set(["JFK-ARN", "BOS-ARN", "MIA-CDG"]);
+const firstClassRoute = "JFK-ARN";
 // Published route references only. Sample times and fares are illustrative.
 const heathrowRoutes = new Set("AMS ATH BCN BSL BER BLL BLQ BRU OTP BUD CGN CPH DUB DUS FAO FRA GVA GOT HAM HAJ HEL IBZ INN IST KRK LIS LUX LYS MAD PMI AGP MAN MRS MUC NCL NCE OSL CDG PRG KEF FCO SZG SOF SPU ARN TLS VCE VIE WAW ZRH".split(" "));
 const routeAirlines = {
@@ -242,11 +244,13 @@ $("search").addEventListener("submit",e=>{
 });
 function itineraryOptions({from,to,count,product,wholeAircraft},baseRate) {
   const departures = ["08:20","13:10","18:40"];
+  const routeKey = from+"-"+to;
   if (product==="First Class") {
-    return from==="JFK" && to==="ARN"
+    return routeKey===firstClassRoute
       ? [{airline:null,time:departures[0],total:2879*count}]
       : [];
   }
+  if (!wholeAircraft && routesWithoutEconomyOrBusiness.has(routeKey)) return [];
   const USRoute = airports[from][1]==="US" || airports[to][1]==="US";
   const carriers = wholeAircraft ? [null,null,null] : carriersFor(from,to);
   const options = USRoute && !carriers.length ? [null] : carriers;
@@ -258,25 +262,38 @@ function showResults() {
   home();
   const {from,to,date,count,product,wholeAircraft,options}=trip;
   const results=$("results");
+  const routeKey=from+"-"+to;
+  const restrictedCabins=!wholeAircraft && routesWithoutEconomyOrBusiness.has(routeKey);
+  const cabinSummary=restrictedCabins?
+    '<div class="result cabin-availability"><div><h3>Cabin availability</h3><p class="secondary">Economy · Unavailable</p><p class="secondary">Business · Unavailable</p></div>'+
+    (routeKey===firstClassRoute && product!=="First Class"?
+      '<button class="outline" type="button" data-result-service="first">View First Class</button>':'')+'</div>':'';
   const route=escape(airportLabel(from))+' → '+escape(airportLabel(to));
   const summary=route+'<br>'+formatDate(date)+' · '+count+' adult'+(count===1?"":"s")+' · '+product;
   const examples=options.map((item,i)=>'<article class="result"><div><div class="times">'+
     (item.airline?escape(item.airline):item.time)+'</div><p class="secondary">'+
-    (item.airline?item.time+' sample departure':'Sample departure')+' · '+product+
+    (item.airline?item.time+' local departure':'Local departure')+' · '+product+
     '</p></div><div class="res-price"><b>'+usd(item.total)+'</b><p class="secondary">'+
     (wholeAircraft?"Entire aircraft":"Total for all travelers")+
-    '</p></div><button class="outline" data-flight="'+i+'">Preview this itinerary</button></article>').join("");
+    '</p></div><button class="outline" data-flight="'+i+'">Select itinerary</button></article>').join("");
   const itineraries=examples?
     '<section class="on-site-flights" aria-labelledby="itinerary-title"><div class="rowtitle"><h3 id="itinerary-title">Flight options</h3>'+
     '<span class="meta">'+options.length+' '+(options.length===1?"option":"options")+'</span></div>'+
-    '<p class="secondary">Preview fares and departure times.</p>'+examples+'</section>':
-    '<p class="note">No itineraries are listed for this route and service.</p>';
+    examples+'</section>':
+    restrictedCabins && product!=="First Class"?'':'<p class="note">No itineraries are listed for this route and service.</p>';
   results.innerHTML='<div class="rowtitle"><h2>'+escape(city(from))+' to '+escape(city(to))+
-    '</h2></div><p class="secondary">'+summary+'</p>'+itineraries;
+    '</h2></div><p class="secondary">'+summary+'</p>'+cabinSummary+itineraries;
   results.hidden=false;
   results.focus();
 }
 $("results").addEventListener("click",e=>{
+  if (e.target.closest('[data-result-service="first"]')) {
+    const first = $("search").elements.product;
+    first.value = "first";
+    updateTravelerOptions();
+    $("search").requestSubmit();
+    return;
+  }
   const item=e.target.closest("[data-flight]");
   if(!item) return;
   selected=trip.options[Number(item.dataset.flight)];
@@ -306,7 +323,7 @@ function showAuth(signUp, inBooking) {
   const label=signUp?"Sign up":"Sign in";
   screen("auth",stepButton("Back",inBooking?"choice":"home","text-button")+'<div class="card"><p class="kicker">Account</p><h1>'+label+'</h1>'+
     '<p class="note">Your profile is saved in this browser.</p>'+
-    '<form id="auth-form" data-signup="'+signUp+'" data-booking="'+inBooking+'">'+(signUp?'<label>Display name<input name="name" required maxlength="60" placeholder="Alex Sample"></label>':'')+
+    '<form id="auth-form" data-signup="'+signUp+'" data-booking="'+inBooking+'">'+(signUp?'<label>Display name<input name="name" required maxlength="60" placeholder="Full name"></label>':'')+
     '<label>Email address<input name="email" type="email" required maxlength="100" placeholder="alex@example.com" autocomplete="off"></label>'+
     '<p id="auth-error" role="alert" class="message" hidden></p><button class="primary">'+label+'</button></form>'+
     stepButton(signUp?"Already have an account? Sign in":"New here? Sign up",(signUp?"signin":"signup")+(inBooking?"-book":""),"text-button")+'</div>');
@@ -318,24 +335,24 @@ function showTravelers() {
       '"></label><label>Last name<input name="family'+i+'" required maxlength="60" value="'+escape(saved.family)+'"></label></div></fieldset>';
   }).join("");
   screen("travelers",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">'+(profile?"Signed in as "+escape(profile.name):"Guest booking")+
-    '</p><h1>Who’s flying?</h1>'+details(itinerary())+'<p class="note">'+stepButton("Fill sample names","fill","text-button")+
+    '</p><h1>Who’s flying?</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
     '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
-  if (!booking) booking={...itinerary(),reference:"DEMO-"+crypto.randomUUID().slice(0,8).toUpperCase(),email:profile?.email,status:"review"};
-  screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Simulated bank transfer</p><h1>Review your booking</h1>'+
+  if (!booking) booking={...itinerary(),reference:"SA-"+crypto.randomUUID().slice(0,8).toUpperCase(),email:profile?.email,status:"review"};
+  screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Bank transfer</p><h1>Review your booking</h1>'+
     details(booking)+'<div class="fare-row"><span>Travelers</span><strong>'+travelers.map(p=>escape(p.given+" "+p.family)).join(", ")+'</strong></div>'+
-    '<div class="fare-row amount"><span>Sample total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
+    '<div class="fare-row amount"><span>Estimated total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
     booking.reference+'</strong></div>'+
     '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
-    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
-    '<div class="fare-row"><span>Account Name</span><strong>Breanna Welch</strong></div>'+
-    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
-    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
-    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
-    '<div class="fare-row"><span>Bank Address</span><strong>345 Main St, Buffalo, NY 14203</strong></div></section>'+
-    '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Awaiting your transfer</span></div>'+
-    stepButton("I’ve sent the transfer","send")+'</div>');
+    '<p class="secondary">Booking and payment are currently unavailable.</p>'+
+    '<div class="fare-row"><span>Bank name</span><strong>—</strong></div>'+
+    '<div class="fare-row"><span>Account holder</span><strong>—</strong></div>'+
+    '<div class="fare-row"><span>Account number / IBAN</span><strong>—</strong></div>'+
+    '<div class="fare-row"><span>Routing number / SWIFT</span><strong>—</strong></div>'+
+    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
+    '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Review transfer details</span></div>'+
+    stepButton("Continue","send")+'</div>');
 }
 function setStatus(status) {
   booking={...booking,status};
@@ -345,19 +362,18 @@ function setStatus(status) {
   }
 }
 function showStatus() {
-  const confirmed=booking.status==="received";
-  screen("status",'<div class="card"><p class="kicker">Booking preview</p><h1>'+(confirmed?"Booking preview confirmed":"Transfer pending")+'</h1>'+
-    '<p>'+(confirmed?"Payment status preview complete. No transfer was processed.":"Transfer marked as sent. Check payment status to preview a bank confirmation.")+
-    '</p>'+details(booking)+'<div class="fare-row"><span>Booking reference</span><strong>'+booking.reference+'</strong></div><div class="fare-row"><span>Sample total</span><strong>USD '+
-    usd(booking.total)+'</strong></div><div class="fare-row amount"><span>Actual amount transferred</span><strong>USD $0</strong></div>'+
-    (confirmed?stepButton("Start a new booking","restart"):stepButton("Check payment status","receive"))+
+  const confirmed=booking.status==="reviewed" || booking.status==="received";
+  screen("status",'<div class="card"><p class="kicker">Booking review</p><h1>'+(confirmed?"Review complete":"Review transfer status")+'</h1>'+
+    details(booking)+'<div class="fare-row"><span>Booking reference</span><strong>'+booking.reference+'</strong></div><div class="fare-row"><span>Estimated total</span><strong>USD '+
+    usd(booking.total)+'</strong></div>'+
+    (confirmed?stepButton("Start a new booking","restart"):stepButton("Finish review","receive"))+
     (profile?'<div>'+stepButton("My bookings","account","text-button")+'</div>':"")+'</div>');
 }
 function showAccount() {
   const entries=bookings.filter(b=>b.email===profile.email);
   screen("account",stepButton("Back to flights","home","text-button")+'<div class="card"><p class="kicker">Signed in · '+escape(profile.name)+'</p><h1>My bookings</h1>'+
     (entries.length?entries.map(b=>'<button class="outline saved-booking" data-reference="'+b.reference+'">'+escape(airportLabel(b.from))+' → '+escape(airportLabel(b.to))+' · '+b.reference+' · '+
-    (b.status==="received"?"Preview confirmed":"Transfer pending")+'</button>').join(""):'<p>Your saved itineraries will appear here.</p>')+
+    (b.status==="reviewed" || b.status==="received"?"Review complete":"Review transfer status")+'</button>').join(""):'<p>Your saved itineraries will appear here.</p>')+
     stepButton("Sign out","signout","text-button")+'</div>');
 }
 $("account").addEventListener("click",()=>profile?showAccount():showAuth(false,false));
@@ -375,7 +391,7 @@ $("flow").addEventListener("click",e=>{
   if (action?.startsWith("signin") || action?.startsWith("signup")) showAuth(action.startsWith("signup"),action.endsWith("-book"));
   if (action==="guest") showTravelers();
   if (action==="send" && stage==="transfer" && booking.status==="review") { setStatus("pending"); showStatus(); }
-  if (action==="receive" && stage==="status" && booking.status==="pending") { setStatus("received"); showStatus(); }
+  if (action==="receive" && stage==="status" && booking.status==="pending") { setStatus("reviewed"); showStatus(); }
   if (action==="account") showAccount();
   if (action==="signout") {
     profile=null; trip=null; booking=null; travelers=[];
@@ -387,7 +403,7 @@ $("flow").addEventListener("click",e=>{
     const form=$("travel-form");
     Array.from({length:trip.count},(_,i)=>i).forEach(i=>{
       form.elements["given"+i].value=["Ada","Sam","Alex","Jo"][i] || "Traveler "+(i+1);
-      form.elements["family"+i].value="Sample";
+      form.elements["family"+i].value="Traveler";
     });
   }
 });
