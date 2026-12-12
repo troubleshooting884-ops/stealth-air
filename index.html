@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan a private flight across Europe with Stealth Air.">
+<title>Stealth Air · Private flights across Europe</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="./" aria-label="Stealth Air home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Stealth Air</a><nav aria-label="Main navigation"><a id="dest-link" href="#destinations">Destinations</a><button id="account" type="button">Sign in / Sign up</button></nav></div></header>
+<main>
+<section id="finder">
+  <div class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="kicker"><span></span> Private aviation across Europe</p><h1>Europe, on <span>your terms.</span></h1><p class="lede">Fly Economy or Business across Europe, or book an entire aircraft for your group.</p></div></div></div>
+  <div class="wrap workarea">
+    <form id="search" class="search card">
+      <div class="card-head"><h2>Plan your flight</h2><span class="meta">One way · USD</span></div>
+      <div class="fields">
+        <div class="airport-field"><span id="origin-label">From</span><input type="hidden" id="origin"><button id="origin-pick" class="airport-trigger" type="button" aria-haspopup="dialog" aria-labelledby="origin-label origin-pick"></button></div><button type="button" class="swap" id="swap" aria-label="Swap airports">⇄</button>
+        <div class="airport-field"><span id="destination-label">To</span><input type="hidden" id="destination"><button id="destination-pick" class="airport-trigger" type="button" aria-haspopup="dialog" aria-labelledby="destination-label destination-pick"></button></div><label>Departure<input id="flightdate" type="date" required></label>
+        <label>Travelers<select id="travelers"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option></select></label>
+        <button class="primary" type="submit">Find flights</button>
+      </div>
+      <p id="route-error" class="message" role="alert" hidden>Choose different departure and arrival airports.</p><fieldset class="cabin"><legend>Flight service</legend><div id="products" class="products"></div></fieldset>
+    </form>
+    <div id="results" tabindex="-1" hidden></div>
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Choose how you fly</h2>
+      <div class="service-grid">
+        <article><h3>Economy</h3><p>Book seats on a scheduled European flight.</p><button class="outline" type="button" data-service="economy">Find Economy flights</button></article>
+        <article><h3>Business</h3><p>Choose a premium cabin on a scheduled flight.</p><button class="outline" type="button" data-service="business">Find Business flights</button></article>
+        <article><h3>Private Jet</h3><p>An entire aircraft for personal trips and executive travel.</p><button class="outline" type="button" data-service="jet">Plan a private jet flight</button></article>
+        <article><h3>Charter</h3><p>Dedicated aircraft for group travel, events, or team itineraries.</p><button class="outline" type="button" data-service="charter">Plan a charter</button></article>
+      </div>
+    </section>
+    <section id="destinations" aria-labelledby="cities-title"><div class="rowtitle"><h2 id="cities-title">Explore European destinations</h2></div><div class="destination-filters">
+      <label>Search destinations<input type="search" id="city-search" placeholder="City, country or airport code"></label>
+      <label>Country or territory<select id="country"><option value="">All of Europe</option></select></label>
+    </div>
+    <p class="secondary" id="catalog-count" role="status"></p>
+    <div class="routes" id="routes"></div>
+    <div class="directory-more"><button type="button" class="outline" id="more-cities">Show more cities</button></div>
+    <p class="secondary source-note">Airport data from <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>.</p></section>
+  </div>
+</section>
+<section class="wrap flow" id="flow" tabindex="-1" hidden></section>
+</main>
+<footer><div class="wrap footer"><b>Stealth Air</b><span>Sample itineraries and transfers are simulated</span></div></footer>
+<dialog id="airport-dialog" aria-labelledby="airport-title">
+  <div class="airport-dialog-head"><h2 id="airport-title">Choose an airport</h2><form method="dialog"><button class="outline airport-close">Close</button></form></div>
+  <label>Search airports<input type="search" id="airport-query" placeholder="City, airport name or code" autofocus></label>
+  <p id="airport-count" class="secondary" role="status"></p>
+  <div id="airport-options" class="airport-options"></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
