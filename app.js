@@ -543,7 +543,27 @@ $("flow").addEventListener("click",e=>{
   if (action==="choice") showChoice();
   if (action?.startsWith("signin") || action?.startsWith("signup")) showAuth(action.startsWith("signup"),action.endsWith("-book"));
   if (action==="guest") showTravelers();
-  if (action==="send" && stage==="transfer" && booking.status==="review") { setStatus("pending"); showStatus(); }
+ if (action==="send" && stage==="transfer" && booking) {
+  screen("status", `
+    <div class="card">
+      <h1>Booking Summary</h1>
+      ${details(booking)}
+
+      <p>Payment verified · Ticket issued</p>
+
+      <button class="primary" id="print-summary">
+        Print / Save as PDF
+      </button>
+
+      ${stepButton("Start a new booking","restart")}
+    </div>
+  `);
+
+  document.getElementById("print-summary")
+    ?.addEventListener("click", () => window.print());
+
+  return;
+}
   if (action==="receive" && stage==="status" && booking.status==="pending") { setStatus("reviewed"); showStatus(); }
   if (action==="account") showAccount();
   if (action==="signout") {
