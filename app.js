@@ -379,12 +379,47 @@ function setStatus(status) {
   }
 }
 function showStatus() {
-  const confirmed=booking.status==="reviewed" || booking.status==="received";
-  screen("status",'<div class="card"><p class="kicker">Booking review</p><h1>'+(confirmed?"Review complete":"Review transfer status")+'</h1>'+
-    details(booking)+'<div class="fare-row"><span>Booking reference</span><strong>'+booking.reference+'</strong></div><div class="fare-row"><span>Grand total</span><strong>USD '+
-    usd(booking.total)+'</strong></div>'+
-    (confirmed?stepButton("Start a new booking","restart"):stepButton("Finish review","receive"))+
-    (profile?'<div>'+stepButton("My bookings","account","text-button")+'</div>':"")+'</div>');
+  const confirmed =
+    booking.status === "reviewed" ||
+    booking.status === "received";
+
+  screen("status", `
+    <div class="card">
+      <p class="kicker">Stealth Air</p>
+
+      <h1>${confirmed
+        ? "Booking Summary"
+        : "Review transfer status"}</h1>
+
+      ${details(booking)}
+
+      <div class="fare-row">
+        <span>Booking reference</span>
+        <strong>${escape(booking.reference)}</strong>
+      </div>
+
+      <div class="fare-row">
+        <span>Grand total</span>
+        <strong>USD ${usd(booking.total)}</strong>
+      </div>
+
+      <p>Payment unverified · No ticket issued</p>
+
+      ${confirmed ? `
+        <button class="primary"
+          type="button"
+          onclick="window.print()">
+          Print Booking Summary
+        </button>
+
+        ${stepButton("Start a new booking","restart")}
+      ` : stepButton("Finish review","receive")}
+
+      ${profile
+        ? stepButton("My bookings","account","text-button")
+        : ""}
+    </div>
+  `);
 }
 function showAccount() {
   const entries=bookings.filter(b=>b.email===profile.email);
