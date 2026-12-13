@@ -354,7 +354,13 @@ function showTravelers() {
     '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
-  if (!booking) booking={...itinerary(),reference:"SA-"+crypto.randomUUID().slice(0,8).toUpperCase(),email:profile?.email,status:"review"};
+if (!booking) booking={
+  ...itinerary(),
+  reference:"SA-"+crypto.randomUUID().slice(0,8).toUpperCase(),
+  email:profile?.email,
+  passengers:travelers.map(p => p.given+" "+p.family),
+  status:"review"
+};
   screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Bank transfer</p><h1>Review your booking</h1>'+
     details(booking)+'<div class="fare-row"><span>Travelers</span><strong>'+travelers.map(p=>escape(p.given+" "+p.family)).join(", ")+'</strong></div>'+
     '<div class="fare-row amount"><span>Grand total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
@@ -371,12 +377,150 @@ function showTransfer() {
     '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Review transfer details</span></div>'+
     stepButton("Continue","send")+'</div>');
 }
-function setStatus(status) {
-  booking={...booking,status};
-  if (booking.email) {
-    bookings=[booking,...bookings.filter(item=>item.reference!==booking.reference)];
-    save("stealth-bookings",bookings);
-  }
+function showStatus() {
+  const reviewed =
+    booking.status === "reviewed" ||
+    booking.status === "received";
+
+  const passengers = booking.passengers?.length
+    ? booking.passengers.map(escape).join(", ")
+    : "Passenger details unavailable";
+
+  const departure = escape(city(booking.from));
+  const arrival = escape(city(booking.to));
+
+  screen("status", `
+    <div class="sa-summary-wrap">
+
+      <article class="sa-summary">
+
+        <div class="sa-summary-header">
+          <strong>✈ STEALTH AIR</strong>
+          <span>BOOKING SUMMARY</span>
+        </div>
+
+        <div class="sa-summary-body">
+
+          <div class="sa-main">
+
+            <div class="sa-route">
+
+              <div>
+                <small>FROM</small>
+                <h2>${departure}</h2>
+                <span>${escape(booking.from)}</span>
+              </div>
+
+              <div class="sa-flight-path">
+                <span>✈</span>
+              </div>
+
+              <div>
+                <small>TO</small>
+                <h2>${arrival}</h2>
+                <span>${escape(booking.to)}</span>
+              </div>
+
+            </div>
+
+            <div class="sa-passenger">
+              <small>PASSENGER</small>
+              <strong>${passengers}</strong>
+            </div>
+
+            <div class="sa-information">
+
+              <div>
+                <small>AIRLINE</small>
+                <strong>
+                  ${escape(booking.airline || "—")}
+                </strong>
+              </div>
+
+              <div>
+                <small>DATE</small>
+                <strong>
+                  ${escape(formatDate(booking.date))}
+                </strong>
+              </div>
+
+              <div>
+                <small>LOCAL TIME</small>
+                <strong>${escape(booking.time)}</strong>
+              </div>
+
+              <div>
+                <small>CLASS</small>
+                <strong>${escape(booking.product)}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          <aside class="sa-sidebar">
+
+            <div>
+              <small>ITINERARY REFERENCE</small>
+              <strong>${escape(booking.reference)}</strong>
+            </div>
+
+            <div>
+              <small>FROM</small>
+              <strong>${departure}</strong>
+            </div>
+
+            <div>
+              <small>TO</small>
+              <strong>${arrival}</strong>
+            </div>
+
+            <div>
+              <small>TRAVELERS</small>
+              <strong>${escape(booking.count)}</strong>
+            </div>
+
+            <div>
+              <small>TOTAL</small>
+              <strong>USD ${usd(booking.total)}</strong>
+            </div>
+
+          </aside>
+
+        </div>
+
+        <div class="sa-status">
+          UNCONFIRMED ITINERARY — NOT VALID FOR TRAVEL
+          <br>
+          Payment unverified · No ticket issued
+        </div>
+
+      </article>
+
+      <div class="sa-actions">
+
+        ${reviewed ? `
+          <button
+            type="button"
+            class="primary"
+            id="print-summary">
+            Print / Save as PDF
+          </button>
+
+          ${stepButton(
+            "Start a new booking",
+            "restart",
+            "outline"
+          )}
+        ` : stepButton("Finish review","receive")}
+
+      </div>
+
+    </div>
+  `);
+
+  document.getElementById("print-summary")
+    ?.addEventListener("click", () => window.print());
 }
 function showStatus() {
   const confirmed =
