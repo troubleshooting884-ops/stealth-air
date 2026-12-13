@@ -396,7 +396,7 @@ function showStatus() {
 
         <div class="sa-summary-header">
           <strong>✈ STEALTH AIR</strong>
-          <span>BOOKING SUMMARY</span>
+          <span>BOARDING PASS</span>
         </div>
 
         <div class="sa-summary-body">
@@ -532,7 +532,7 @@ function showStatus() {
       <p class="kicker">Stealth Air</p>
 
       <h1>${confirmed
-        ? "Booking Summary"
+        ? "Boarding pass"
         : "Review transfer status"}</h1>
 
       ${details(booking)}
@@ -553,7 +553,7 @@ function showStatus() {
         <button class="primary"
           type="button"
           onclick="window.print()">
-          Print Booking Summary
+          Print Boarding pass
         </button>
 
         ${stepButton("Start a new booking","restart")}
