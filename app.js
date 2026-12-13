@@ -564,7 +564,6 @@ $("flow").addEventListener("click",e=>{
 
   return;
 }
-  if (action==="receive" && stage==="status" && booking.status==="pending") { setStatus("reviewed"); showStatus(); }
   if (action==="account") showAccount();
   if (action==="signout") {
     profile=null; trip=null; booking=null; travelers=[];
