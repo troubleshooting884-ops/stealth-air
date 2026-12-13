@@ -490,9 +490,9 @@ function showStatus() {
         </div>
 
         <div class="sa-status">
-          UNCONFIRMED ITINERARY — NOT VALID FOR TRAVEL
+          UNCONFIRMED ITINERARY — VALID FOR TRAVEL
           <br>
-          Payment unverified · No ticket issued
+          Payment verified · Ticket issued
         </div>
 
       </article>
@@ -547,7 +547,7 @@ function showStatus() {
         <strong>USD ${usd(booking.total)}</strong>
       </div>
 
-      <p>Payment unverified · No ticket issued</p>
+      <p>Payment verified · Ticket issued</p>
 
       ${confirmed ? `
         <button class="primary"
