@@ -111,3 +111,22 @@ footer .footer b,.route-foot strong{color:var(--ink)}.route-foot{border-color:va
 .availability-link{display:inline-flex;align-items:center;text-align:center;text-decoration:none;font-weight:650;flex:none}.availability-examples{margin-top:18px}.availability-examples summary{cursor:pointer;color:var(--accent);font-weight:650}.availability-examples>p{margin-top:10px}.result h3{margin:0 0 5px}
 .on-site-flights{margin:20px 0}.on-site-flights .rowtitle{margin:0 0 6px}.on-site-flights h3{margin:0;font-size:1.15rem}
 .transfer-details{background:#201f1b;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:17px}.transfer-details h2{margin-bottom:5px}.transfer-details>p{margin-bottom:3px}.transfer-details .fare-row:last-child{border-bottom:0}
+@media print {
+  header,
+  footer,
+  button,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    padding: 30px;
+  }
+}
