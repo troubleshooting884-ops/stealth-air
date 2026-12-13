@@ -130,3 +130,264 @@ footer .footer b,.route-foot strong{color:var(--ink)}.route-foot{border-color:va
     padding: 30px;
   }
 }
+/* STEALTH AIR BOOKING SUMMARY */
+
+.sa-summary-wrap {
+  max-width: 960px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+.sa-summary {
+  background: #ffffff;
+  color: #202020;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0,0,0,.14);
+  font-family: Arial, sans-serif;
+  border: 1px solid #e5e5e5;
+}
+
+.sa-summary-header {
+  background: #ffb928;
+  color: #202020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  gap: 16px;
+}
+
+.sa-summary-header strong {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.sa-summary-header span {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sa-summary-body {
+  display: grid;
+  grid-template-columns: 3fr 1.2fr;
+}
+
+.sa-main {
+  padding: 36px;
+  min-width: 0;
+}
+
+.sa-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.sa-route h2 {
+  font-size: clamp(20px, 3vw, 30px);
+  color: #202020;
+  font-weight: 900;
+  margin: 5px 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.sa-route span {
+  color: #555;
+  font-weight: 700;
+}
+
+.sa-summary small {
+  display: block;
+  color: #666;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.sa-flight-path {
+  flex: 1;
+  min-width: 45px;
+  height: 38px;
+  position: relative;
+  border-top: 2px dashed #666;
+  border-radius: 50%;
+}
+
+.sa-flight-path span {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 27px;
+  background: white;
+  padding: 0 6px;
+  color: #222;
+}
+
+.sa-passenger {
+  margin-bottom: 32px;
+}
+
+.sa-passenger strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.sa-information {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.sa-information strong {
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sa-sidebar {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border-left: 2px dashed #ccc;
+  background: #fafafa;
+}
+
+.sa-sidebar strong {
+  display: block;
+  font-size: 15px;
+  text-transform: uppercase;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sa-status {
+  padding: 16px;
+  background: #fff3d4;
+  border-top: 1px solid #eed395;
+  color: #694600;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: .5px;
+}
+
+.sa-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+  .sa-summary-wrap {
+    padding: 5px;
+    margin: 20px auto;
+  }
+
+  .sa-summary-header {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+
+  .sa-summary-header strong {
+    font-size: 19px;
+  }
+
+  .sa-summary-header span {
+    font-size: 12px;
+  }
+
+  .sa-summary-body {
+    grid-template-columns: 1fr;
+  }
+
+  .sa-main {
+    padding: 22px;
+  }
+
+  .sa-route {
+    gap: 8px;
+  }
+
+  .sa-route h2 {
+    font-size: 18px;
+  }
+
+  .sa-information {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sa-sidebar {
+    border-left: none;
+    border-top: 2px dashed #ccc;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sa-actions button {
+    width: 100%;
+  }
+}
+
+/* PRINT AND PDF */
+
+@media print {
+
+  header,
+  footer,
+  nav,
+  .sa-actions,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+  }
+
+  .sa-summary-wrap {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .sa-summary {
+    box-shadow: none;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .sa-summary-body {
+    grid-template-columns: 3fr 1.2fr;
+  }
+
+  .sa-sidebar {
+    border-left: 2px dashed #ccc;
+    border-top: none;
+  }
+
+  .sa-status {
+    display: block !important;
+    color: #332500 !important;
+  }
+}
