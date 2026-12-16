@@ -136,8 +136,9 @@ $("flightdate").value=dateOffset(7);
 $("products").innerHTML=Object.entries(products).map(([key,[label]],i)=>
   '<label><input type="radio" name="product" value="'+key+'"'+(i===0?" checked":"")+'><span>'+label+'</span></label>').join("");
 function updateTravelerOptions() {
-  const firstClassRouteSelected =
-    $("origin").value === "JFK" && $("destination").value === "ARN";
+ const firstClassRouteSelected =
+  $("origin").value === "JFK" &&
+  ["ARN", "AGH"].includes($("destination").value);
 
   const cabinOptions = $("search").elements.product;
 
@@ -266,6 +267,32 @@ $("search").addEventListener("submit",e=>{
   }
   const [product,baseRate,,wholeAircraft]=products[new FormData(e.currentTarget).get("product")];
   trip={from,to,product,wholeAircraft,date:$("flightdate").value,count:Number($("travelers").value)};
+const preview = previewFares[from + "-" + to];
+
+if (preview && !wholeAircraft) {
+  const total = preview.pricePerPassenger * trip.count;
+
+  booking = null;
+  trip.options = [];
+
+  const results = $("results");
+  results.hidden = false;
+
+  results.innerHTML = `
+    <div class="card">
+      <h2>New York → Ängelholm–Helsingborg</h2>
+      <p>First Class · One way</p>
+      <p>Economy — Unavailable</p>
+      <p>Business — Unavailable</p>
+      <h3>${usd(preview.pricePerPassenger)} per person</h3>
+      <strong>Total: ${usd(total)}</strong>
+      <p>Simulated itinerary · Booking unavailable</p>
+    </div>
+  `;
+
+  results.scrollIntoView({behavior:"smooth"});
+  return;
+}
   trip.options=itineraryOptions(trip,baseRate);
   travelers=[];
   booking=null;
