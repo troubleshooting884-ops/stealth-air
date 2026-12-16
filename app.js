@@ -338,12 +338,11 @@ if (preview && !wholeAircraft) {
           </p>
         </div>
 
-        <button
-          type="button"
-          class="outline"
-          enabled>
-          Select Itinerary
-        </button>
+        <button type="button"
+  class="outline"
+  id="preview-itinerary">
+  Select itinerary
+</button>
 
       </article>
 
@@ -351,7 +350,105 @@ if (preview && !wholeAircraft) {
   `;
 
   results.hidden = false;
-  results.focus();
+
+document.getElementById("preview-itinerary")
+  ?.addEventListener("click", () => {
+
+    screen("preview-transfer", `
+      <div class="card">
+
+        <p class="kicker">Stealth Air · Sandbox</p>
+
+        <h1>Review your booking</h1>
+
+        <h2>
+          ${escape(city(trip.from))} to
+          ${escape(city(trip.to))}
+        </h2>
+
+        <p>
+          First Class · ${formatDate(trip.date)}
+        </p>
+
+        <div class="fare-row">
+          <span>Travelers</span>
+          <strong>${trip.count}</strong>
+        </div>
+
+        <div class="fare-row">
+          <span>Grand total</span>
+          <strong>${usd(total)}</strong>
+        </div>
+
+        <h3>Mock bank transfer</h3>
+
+        <div id="mock-bank-details"></div>
+
+        <button class="primary"
+          id="payment"
+          type="button">
+          Transfer
+        </button>
+
+      </div>
+    `);
+
+    // Reuse a dedicated sandbox component if available.
+    if (typeof renderMockBankDetails === "function") {
+      renderMockBankDetails(
+        document.getElementById("mock-bank-details")
+      );
+    }
+
+    document.getElementById("simulate-payment")
+      .addEventListener("click", () => {
+
+        screen("processing", `
+          <div class="card">
+            <div class="transfer-orb"></div>
+            <h2>Processing test transfer...</h2>
+          </div>
+        `);
+
+        setTimeout(() => {
+
+          screen("preview-complete", `
+            <div class="card">
+
+              <h1>Test transfer complete</h1>
+
+              <h2>
+                ${escape(city(trip.from))} to
+                ${escape(city(trip.to))}
+              </h2>
+
+              <p>First Class</p>
+              <p>${formatDate(trip.date)}</p>
+              <p>Travelers: ${trip.count}</p>
+              <p>Total: ${usd(total)}</p>
+
+              <p>Itinerary</p>
+
+              <button class="primary"
+                id="print-preview"
+                type="button">
+                Print booking summary
+              </button>
+
+              ${stepButton("Start a new booking","restart")}
+
+            </div>
+          `);
+
+          document.getElementById("print-preview")
+            .addEventListener("click", () => window.print());
+
+        }, 3000);
+
+      });
+  });
+
+results.focus();
 
   return;
 }
