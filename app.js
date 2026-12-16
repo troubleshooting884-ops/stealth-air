@@ -1,4 +1,17 @@
 import { airports } from "./airports.js";
+
+const previewFares = {
+  'JFK-AGH": {
+    origin: "JFK",
+    destination: "AGH",
+    cabin: "First Class",
+    pricePerPassenger: 3879,
+    currency: "USD",
+    tripType: "One way",
+    paymentEnabld: tru
+}
+};
+
 const products = {
   economy: ["Economy", 105, 6, false], business: ["Business", 385, 6, false],
   first: ["First Class", null, 6, false],
