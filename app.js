@@ -367,7 +367,7 @@ if (!booking) booking={
     '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
     '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
     '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Review transfer details</span></div>'+
-    stepButton("Continue","send")+'</div>');
+    stepButton("I have made payment","send")+'</div>');
 }
 
 function showStatus() {
