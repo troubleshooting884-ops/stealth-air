@@ -343,7 +343,7 @@ function showTravelers() {
   }).join("");
   screen("travelers",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">'+(profile?"Signed in as "+escape(profile.name):"Guest booking")+
     '</p><h1>Demo travelers · Use fictional names</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
-    '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to mock bank transfer</button></form></div>');
+    '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
   booking = {...itinerary(), passengers: travelers.map(p=>p.given+" "+p.family)};
