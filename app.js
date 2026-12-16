@@ -342,56 +342,178 @@ function showTravelers() {
       '"></label><label>Last name<input name="family'+i+'" required maxlength="60" value="'+escape(saved.family)+'"></label></div></fieldset>';
   }).join("");
   screen("travelers",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">'+(profile?"Signed in as "+escape(profile.name):"Guest booking")+
-    '</p><h1>Enter Details</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
+    '</p><h1>Who’s flying?</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
     '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
-  booking = {...itinerary(), passengers: travelers.map(p=>p.given+" "+p.family)};
-  screen("transfer", stepButton("Edit travelers","guest","text-button") + `
-    <div class="card">
-      <p class="kicker">Booking. Enter names</p>
-      <h1>Review your itinerary</h1>
-      ${details(booking)}
-      <p>${booking.passengers.map(escape).join(", ")}</p>
-      <div class="fare-row"><span>Total</span><strong>USD ${usd(booking.total)}</strong></div>
-      <section class="transfer-details">
-        '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>
-    '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>
-    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>
-    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>
-    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>
-    '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>
-    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div>
-      </section>
-      ${stepButton("Transfer")}
-    </div>`);
+if (!booking) booking={
+  ...itinerary(),
+  reference:"SA-"+crypto.randomUUID().slice(0,8).toUpperCase(),
+  email:profile?.email,
+  passengers:travelers.map(p => p.given+" "+p.family),
+  status:"review"
+};
+  screen("transfer",stepButton("Edit travelers","guest","text-button")+'<div class="card"><p class="kicker">Bank transfer</p><h1>Review your booking</h1>'+
+    details(booking)+'<div class="fare-row"><span>Travelers</span><strong>'+travelers.map(p=>escape(p.given+" "+p.family)).join(", ")+'</strong></div>'+
+    '<div class="fare-row amount"><span>Grand total</span><strong>USD '+usd(booking.total)+'</strong></div><div class="fare-row"><span>Transfer reference</span><strong>'+
+    booking.reference+'</strong></div>'+
+    '<section class="transfer-details" aria-labelledby="transfer-details-title"><h2 id="transfer-details-title">Bank transfer details</h2>'+
+    '<p class="secondary">Available Flight</p>'+
+    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
+    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
+    '<div class="transfer-progress" role="status"><span class="transfer-orb" aria-hidden="true"></span><span>Review transfer details</span></div>'+
+    stepButton("Continue","send")+'</div>');
 }
-function simulateTransfer() {
-  const current = booking;
-  screen("processing", `<div class="card transfer-progress" role="status">
-    <span class="transfer-orb" aria-hidden="true"></span>
-    <span>Simulating transfer…</span></div>`);
-  setTimeout(()=>{
-    if(stage==="processing" && current===booking) showStatus();
-  },3000);
-}
+
 function showStatus() {
-  const names = (booking.passengers || []).map(escape).join(", ");
-  screen("status", `<div class="sa-summary-wrap">
-    <article class="sa-summary">
-      <div class="sa-summary-header"><strong>Stealth Air</strong><span>Itinerary</span></div>
-      <div class="sa-main">
-        <h1>Valid for 1 travel</h1> 
-        <p>Payment made.</p>
-        ${details(booking)}
-        <p>${names}</p>
-        <strong>Total · USD ${usd(booking.total)}</strong>
+  const reviewed =
+    booking.status === "reviewed" ||
+    booking.status === "received";
+
+  const passengers = booking.passengers?.length
+    ? booking.passengers.map(escape).join(", ")
+    : "Passenger details unavailable";
+
+  const departure = escape(city(booking.from));
+  const arrival = escape(city(booking.to));
+
+  screen("status", `
+    <div class="sa-summary-wrap">
+
+      <article class="sa-summary">
+
+        <div class="sa-summary-header">
+          <strong>✈ STEALTH AIR</strong>
+          <span>BOARDING PASS</span>
+        </div>
+
+        <div class="sa-summary-body">
+
+          <div class="sa-main">
+
+            <div class="sa-route">
+
+              <div>
+                <small>FROM</small>
+                <h2>${departure}</h2>
+                <span>${escape(booking.from)}</span>
+              </div>
+
+              <div class="sa-flight-path">
+                <span>✈</span>
+              </div>
+
+              <div>
+                <small>TO</small>
+                <h2>${arrival}</h2>
+                <span>${escape(booking.to)}</span>
+              </div>
+
+            </div>
+
+            <div class="sa-passenger">
+              <small>PASSENGER</small>
+              <strong>${passengers}</strong>
+            </div>
+
+            <div class="sa-information">
+
+              <div>
+                <small>AIRLINE</small>
+                <strong>
+                  ${escape(booking.airline || "—")}
+                </strong>
+              </div>
+
+              <div>
+                <small>DATE</small>
+                <strong>
+                  ${escape(formatDate(booking.date))}
+                </strong>
+              </div>
+
+              <div>
+                <small>LOCAL TIME</small>
+                <strong>${escape(booking.time)}</strong>
+              </div>
+
+              <div>
+                <small>CLASS</small>
+                <strong>${escape(booking.product)}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          <aside class="sa-sidebar">
+
+            <div>
+              <small>ITINERARY REFERENCE</small>
+              <strong>${escape(booking.reference)}</strong>
+            </div>
+
+            <div>
+              <small>FROM</small>
+              <strong>${departure}</strong>
+            </div>
+
+            <div>
+              <small>TO</small>
+              <strong>${arrival}</strong>
+            </div>
+
+            <div>
+              <small>TRAVELERS</small>
+              <strong>${escape(booking.count)}</strong>
+            </div>
+
+            <div>
+              <small>TOTAL</small>
+              <strong>USD ${usd(booking.total)}</strong>
+            </div>
+
+          </aside>
+
+        </div>
+
+        <div class="sa-status">
+          UNCONFIRMED ITINERARY — VALID FOR TRAVEL
+          <br>
+          Payment verified · Ticket issued
+        </div>
+
+      </article>
+
+      <div class="sa-actions">
+
+        ${reviewed ? `
+          <button
+            type="button"
+            class="primary"
+            id="print-summary">
+            Print / Save as PDF
+          </button>
+
+          ${stepButton(
+            "Start a new booking",
+            "restart",
+            "outline"
+          )}
+        ` : stepButton("Finish review","receive")}
+
       </div>
-    </article>
-    <div class="sa-actions">
-      ${stepButton("Print summary","print-demo")}
-      ${stepButton("Start a new booking","restart","outline")}
-    </div></div>`);
+
+    </div>
+  `);
+
+  document.getElementById("print-summary")
+    ?.addEventListener("click", () => window.print());
 }
 function showAccount() {
   const entries=bookings.filter(b=>b.email===profile.email);
@@ -400,7 +522,7 @@ function showAccount() {
     (b.status==="reviewed" || b.status==="received"?"Review complete":"Review transfer status")+'</button>').join(""):'<p>Your saved itineraries will appear here.</p>')+
     stepButton("Sign out","signout","text-button")+'</div>');
 }
-$("account")?.addEventListener("click",()=>profile?showAccount():showAuth(false,false));
+$("account").addEventListener("click",()=>profile?showAccount():showAuth(false,false));
 $("flow").addEventListener("click",e=>{
   const saved=e.target.closest("[data-reference]")?.dataset.reference;
   if (saved && profile) {
@@ -414,8 +536,27 @@ $("flow").addEventListener("click",e=>{
   if (action==="choice") showChoice();
   if (action?.startsWith("signin") || action?.startsWith("signup")) showAuth(action.startsWith("signup"),action.endsWith("-book"));
   if (action==="guest") showTravelers();
-  if(action==="simulate" && stage==="transfer" && booking) simulateTransfer();
-  if(action==="print-demo" && stage==="status") window.print();
+ if (action==="send" && stage==="transfer" && booking) {
+  screen("status", `
+    <div class="card">
+      <h1>Booking Summary</h1>
+      ${details(booking)}
+
+      <p>Payment verified · Ticket issued</p>
+
+      <button class="primary" id="print-summary">
+        Print / Save as PDF
+      </button>
+
+      ${stepButton("Start a new booking","restart")}
+    </div>
+  `);
+
+  document.getElementById("print-summary")
+    ?.addEventListener("click", () => window.print());
+
+  return;
+}
   if (action==="account") showAccount();
   if (action==="signout") {
     profile=null; trip=null; booking=null; travelers=[];
@@ -459,3 +600,4 @@ $("flow").addEventListener("submit",e=>{
     if(form.dataset.booking==="true") showTravelers(); else showAccount();
   }
 });
+
