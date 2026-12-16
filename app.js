@@ -8,7 +8,7 @@ const previewFares = {
     pricePerPassenger: 3879,
     currency: "USD",
     tripType: "One way",
-    paymentEnabld: true
+    paymentEnabled: true
 }
 };
 
