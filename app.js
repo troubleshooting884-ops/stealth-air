@@ -13,10 +13,13 @@ const previewFares = {
 };
 
 previewFares["AGH-JFK"] = {
-  ...previewFares["JFK-AGH"],
   origin: "AGH",
   destination: "JFK",
-  paymentEnabled: false
+  cabin: "First Class",
+  pricePerPassenger: 3879,
+  currency: "USD",
+  tripType: "One way",
+  paymentEnabled: true
 };
 
 const products = {
@@ -324,7 +327,7 @@ if (preview && !wholeAircraft) {
         <div>
           <div class="times">First Class</div>
           <p class="secondary">
-            One way · Simulated itinerary
+            One way
           </p>
         </div>
 
@@ -338,8 +341,8 @@ if (preview && !wholeAircraft) {
         <button
           type="button"
           class="outline"
-          disabled>
-          Booking unavailable
+          enabled>
+          Select Itinerary
         </button>
 
       </article>
