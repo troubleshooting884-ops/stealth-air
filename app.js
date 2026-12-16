@@ -12,6 +12,13 @@ const previewFares = {
 }
 };
 
+previewFares["AGH-JFK"] = {
+  ...previewFares["JFK-AGH"],
+  origin: "AGH",
+  destination: "JFK",
+  paymentEnabled: false
+};
+
 const products = {
   economy: ["Economy", 105, 6, false], business: ["Business", 385, 6, false],
   first: ["First Class", null, 6, false],
@@ -136,9 +143,13 @@ $("flightdate").value=dateOffset(7);
 $("products").innerHTML=Object.entries(products).map(([key,[label]],i)=>
   '<label><input type="radio" name="product" value="'+key+'"'+(i===0?" checked":"")+'><span>'+label+'</span></label>').join("");
 function updateTravelerOptions() {
- const firstClassRouteSelected =
-  $("origin").value === "JFK" &&
-  ["ARN", "AGH"].includes($("destination").value);
+const firstClassRouteSelected = [
+  "JFK-ARN",
+  "JFK-AGH",
+  "AGH-JFK"
+].includes(
+  $("origin").value + "-" + $("destination").value
+);
 
   const cabinOptions = $("search").elements.product;
 
@@ -276,21 +287,69 @@ if (preview && !wholeAircraft) {
   trip.options = [];
 
   const results = $("results");
-  results.hidden = false;
 
   results.innerHTML = `
-    <div class="card">
-      <h2>New York → Ängelholm–Helsingborg</h2>
-      <p>First Class · One way</p>
-      <p>Economy — Unavailable</p>
-      <p>Business — Unavailable</p>
-      <h3>${usd(preview.pricePerPassenger)} per person</h3>
-      <strong>Total: ${usd(total)}</strong>
-      <p>Simulated itinerary · Booking unavailable</p>
+    <div class="rowtitle">
+      <h2>
+        ${escape(city(from))} to ${escape(city(to))}
+      </h2>
     </div>
+
+    <p class="secondary">
+      ${escape(airportLabel(from))} →
+      ${escape(airportLabel(to))}
+      <br>
+      ${formatDate(trip.date)} ·
+      ${trip.count} adult${trip.count === 1 ? "" : "s"}
+      · First Class
+    </p>
+
+    <div class="result cabin-availability">
+      <div>
+        <h3>Cabin availability</h3>
+        <p class="secondary">Economy · Unavailable</p>
+        <p class="secondary">Business · Unavailable</p>
+      </div>
+    </div>
+
+    <section class="on-site-flights">
+
+      <div class="rowtitle">
+        <h3>Flight options</h3>
+        <span class="meta">1 option</span>
+      </div>
+
+      <article class="result">
+
+        <div>
+          <div class="times">First Class</div>
+          <p class="secondary">
+            One way · Simulated itinerary
+          </p>
+        </div>
+
+        <div class="res-price">
+          <b>${usd(total)}</b>
+          <p class="secondary">
+            Total for all travelers
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="outline"
+          disabled>
+          Booking unavailable
+        </button>
+
+      </article>
+
+    </section>
   `;
 
-  results.scrollIntoView({behavior:"smooth"});
+  results.hidden = false;
+  results.focus();
+
   return;
 }
   trip.options=itineraryOptions(trip,baseRate);
