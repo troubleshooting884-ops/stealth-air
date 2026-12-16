@@ -342,14 +342,14 @@ function showTravelers() {
       '"></label><label>Last name<input name="family'+i+'" required maxlength="60" value="'+escape(saved.family)+'"></label></div></fieldset>';
   }).join("");
   screen("travelers",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">'+(profile?"Signed in as "+escape(profile.name):"Guest booking")+
-    '</p><h1>Demo travelers · Use fictional names</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
+    '</p><h1>Enter Details</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
     '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
   booking = {...itinerary(), passengers: travelers.map(p=>p.given+" "+p.family)};
   screen("transfer", stepButton("Edit travelers","guest","text-button") + `
     <div class="card">
-      <p class="kicker">Demo · No money will move</p>
+      <p class="kicker">Booking. Enter names</p>
       <h1>Review your itinerary</h1>
       ${details(booking)}
       <p>${booking.passengers.map(escape).join(", ")}</p>
