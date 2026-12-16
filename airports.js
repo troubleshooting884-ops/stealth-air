@@ -91,13 +91,13 @@ export const airports = {
     40.6394,
     -73.7793
   ],
-AGH: [
-  "Ängelholm -Helsingborg",
-  "Sweeden",
-  "Ängelholm -Helsingborg Airport"
-  56.296101,
-  12.847100
-],
+  "AGH": [
+    "Ängelholm-Helsingborg",
+    "SE",
+    "Ängelholm-Helsingborg Airport",
+    56.296101,
+    12.8471
+  ],
   "BOS": [
     "Boston",
     "US",
