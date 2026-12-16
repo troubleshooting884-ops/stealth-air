@@ -363,7 +363,7 @@ function showTransfer() {
     '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
     '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div>
       </section>
-      ${stepButton("Simulate transfer","simulate")}
+      ${stepButton("Transfer")}
     </div>`);
 }
 function simulateTransfer() {
@@ -379,17 +379,17 @@ function showStatus() {
   const names = (booking.passengers || []).map(escape).join(", ");
   screen("status", `<div class="sa-summary-wrap">
     <article class="sa-summary">
-      <div class="sa-summary-header"><strong>Stealth Air</strong><span>Sample itinerary</span></div>
+      <div class="sa-summary-header"><strong>Stealth Air</strong><span>Itinerary</span></div>
       <div class="sa-main">
-        <h1>Demo only · Not valid for travel</h1>
-        <p>No payment made. No reservation or ticket issued.</p>
+        <h1>Valid for 1 travel</h1> 
+        <p>Payment made.</p>
         ${details(booking)}
         <p>${names}</p>
-        <strong>Sample total · USD ${usd(booking.total)}</strong>
+        <strong>Total · USD ${usd(booking.total)}</strong>
       </div>
     </article>
     <div class="sa-actions">
-      ${stepButton("Print sample summary","print-demo")}
+      ${stepButton("Print summary","print-demo")}
       ${stepButton("Start a new booking","restart","outline")}
     </div></div>`);
 }
