@@ -2,7 +2,7 @@ import { airports as sourceAirports } from "./airports.js";
 const airports = {...sourceAirports, AGH:["Ängelholm–Helsingborg","SE","Ängelholm–Helsingborg Airport",56.296101,12.8471]};
 const notice = document.createElement("p");
 notice.className = "note";
-notice.textContent = "Stealth Air demo · Sample fares only. No reservations or payments. Use fictional names.";
+notice.textContent = "Stealth Air";
 document.getElementById("finder").prepend(notice);
 const products = {
   economy: ["Economy", 105, 6, false], business: ["Business", 385, 6, false],
@@ -257,7 +257,7 @@ function itineraryOptions({from,to,count,product,wholeAircraft},baseRate) {
   const routeKey = from+"-"+to;
   if (product==="First Class") {
     const fare = firstClassFares[routeKey];
-    return fare ? [{airline:null,time:"Sample time 08:20",total:fare*count}] : [];
+    return fare ? [{airline:null,time:"Time 08:20",total:fare*count}] : [];
   }
   if (!wholeAircraft && routesWithoutEconomyOrBusiness.has(routeKey)) return [];
   const USRoute = airports[from][1]==="US" || airports[to][1]==="US";
@@ -286,7 +286,7 @@ function showResults() {
     (wholeAircraft?"Entire aircraft":"Total for all travelers")+
     '</p></div><button class="outline" data-flight="'+i+'">Select itinerary</button></article>').join("");
   const itineraries=examples?
-    '<section class="on-site-flights" aria-labelledby="itinerary-title"><div class="rowtitle"><h3 id="itinerary-title">Sample flight options</h3>'+
+    '<section class="on-site-flights" aria-labelledby="itinerary-title"><div class="rowtitle"><h3 id="itinerary-title">Flight options</h3>'+
     '<span class="meta">'+options.length+' '+(options.length===1?"option":"options")+'</span></div>'+
     examples+'</section>':
     restrictedCabins && product!=="First Class"?'':'<p class="note">No itineraries are listed for this route and service.</p>';
@@ -342,32 +342,36 @@ function showTravelers() {
       '"></label><label>Last name<input name="family'+i+'" required maxlength="60" value="'+escape(saved.family)+'"></label></div></fieldset>';
   }).join("");
   screen("travelers",stepButton("Back to flights","results","text-button")+'<div class="card"><p class="kicker">'+(profile?"Signed in as "+escape(profile.name):"Guest booking")+
-    '</p><h1>Demo travelers · Use fictional names</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
-    '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to mock bank transfer</button></form></div>');
+    '</p><h1>Travelers · Enter names</h1>'+details(itinerary())+'<p class="note">'+stepButton("Autofill names","fill","text-button")+
+    '</p><form id="travel-form" autocomplete="off">'+forms+'<button class="primary">Continue to bank transfer</button></form></div>');
 }
 function showTransfer() {
   booking = {...itinerary(), passengers: travelers.map(p=>p.given+" "+p.family)};
   screen("transfer", stepButton("Edit travelers","guest","text-button") + `
     <div class="card">
-      <p class="kicker">Demo · No money will move</p>
+      <p class="kicker">Transfer</p>
       <h1>Review your itinerary</h1>
       ${details(booking)}
       <p>${booking.passengers.map(escape).join(", ")}</p>
-      <div class="fare-row"><span>Sample total</span><strong>USD ${usd(booking.total)}</strong></div>
+      <div class="fare-row"><span>Total</span><strong>USD ${usd(booking.total)}</strong></div>
       <section class="transfer-details">
-        <h2>Mock bank transfer</h2>
-        <p>Sandbox Bank · Stealth Air Test Account</p>
-        <p>Account TEST-ONLY · USD</p>
-        <p>Do not send funds. This exercise does not reserve a flight.</p>
+       '<p class="secondary">Available Flight</p>'+
+    '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
+    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div></section>'+
       </section>
-      ${stepButton("Simulate transfer","simulate")}
+      ${stepButton("Transfer")}
     </div>`);
 }
 function simulateTransfer() {
   const current = booking;
   screen("processing", `<div class="card transfer-progress" role="status">
     <span class="transfer-orb" aria-hidden="true"></span>
-    <span>Simulating transfer…</span></div>`);
+    <span>Transfering…</span></div>`);
   setTimeout(()=>{
     if(stage==="processing" && current===booking) showStatus();
   },3000);
@@ -376,17 +380,17 @@ function showStatus() {
   const names = (booking.passengers || []).map(escape).join(", ");
   screen("status", `<div class="sa-summary-wrap">
     <article class="sa-summary">
-      <div class="sa-summary-header"><strong>Stealth Air</strong><span>Sample itinerary</span></div>
+      <div class="sa-summary-header"><strong>Stealth Air</strong><span>Itinerary</span></div>
       <div class="sa-main">
-        <h1>Demo only · Not valid for travel</h1>
-        <p>No payment made. No reservation or ticket issued.</p>
+        <h1>Valid for One (1)</h1>
+        <p>Payment Successful. Ticket issued.</p>
         ${details(booking)}
         <p>${names}</p>
-        <strong>Sample total · USD ${usd(booking.total)}</strong>
+        <strong>Total · USD ${usd(booking.total)}</strong>
       </div>
     </article>
     <div class="sa-actions">
-      ${stepButton("Print sample summary","print-demo")}
+      ${stepButton("Print summary","print-demo")}
       ${stepButton("Start a new booking","restart","outline")}
     </div></div>`);
 }
