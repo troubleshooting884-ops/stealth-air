@@ -355,10 +355,13 @@ function showTransfer() {
       <p>${booking.passengers.map(escape).join(", ")}</p>
       <div class="fare-row"><span>Sample total</span><strong>USD ${usd(booking.total)}</strong></div>
       <section class="transfer-details">
-        <h2>Mock bank transfer</h2>
-        <p>Sandbox Bank · Stealth Air Test Account</p>
-        <p>Account TEST-ONLY · USD</p>
-        <p>Do not send funds. This exercise does not reserve a flight.</p>
+        '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
+    '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>'+
+    '<div class="fare-row"><span>Account number</span><strong>9904760650</strong></div>'+
+    '<div class="fare-row"><span>Routing number</span><strong>022000046</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>MANTUS33</strong></div>'+
+    '<div class="fare-row"><span>SWIFT</span><strong>161 Sumner Place, Buffalo, New York  14211</strong></div>'+
+    '<div class="fare-row"><span>Transfer currency</span><strong>USD</strong></div>
       </section>
       ${stepButton("Simulate transfer","simulate")}
     </div>`);
