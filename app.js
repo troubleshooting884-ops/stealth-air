@@ -1,7 +1,7 @@
 import { airports } from "./airports.js";
 
 const previewFares = {
-  'JFK-AGH": {
+  "JFK-AGH": {
     origin: "JFK",
     destination: "AGH",
     cabin: "First Class",
