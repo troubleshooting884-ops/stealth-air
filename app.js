@@ -2,7 +2,7 @@ import { airports as sourceAirports } from "./airports.js";
 const airports = {...sourceAirports, AGH:["Ängelholm–Helsingborg","SE","Ängelholm–Helsingborg Airport",56.296101,12.8471]};
 const notice = document.createElement("p");
 notice.className = "note";
-notice.textContent = "Stealth Air demo · Sample fares only. No reservations or payments. Use fictional names.";
+notice.textContent = "Stealth Air";
 document.getElementById("finder").prepend(notice);
 const products = {
   economy: ["Economy", 105, 6, false], business: ["Business", 385, 6, false],
@@ -257,7 +257,7 @@ function itineraryOptions({from,to,count,product,wholeAircraft},baseRate) {
   const routeKey = from+"-"+to;
   if (product==="First Class") {
     const fare = firstClassFares[routeKey];
-    return fare ? [{airline:null,time:"Sample time 08:20",total:fare*count}] : [];
+    return fare ? [{airline:null,time:"Time 08:20",total:fare*count}] : [];
   }
   if (!wholeAircraft && routesWithoutEconomyOrBusiness.has(routeKey)) return [];
   const USRoute = airports[from][1]==="US" || airports[to][1]==="US";
@@ -286,7 +286,7 @@ function showResults() {
     (wholeAircraft?"Entire aircraft":"Total for all travelers")+
     '</p></div><button class="outline" data-flight="'+i+'">Select itinerary</button></article>').join("");
   const itineraries=examples?
-    '<section class="on-site-flights" aria-labelledby="itinerary-title"><div class="rowtitle"><h3 id="itinerary-title">Sample flight options</h3>'+
+    '<section class="on-site-flights" aria-labelledby="itinerary-title"><div class="rowtitle"><h3 id="itinerary-title">Flight options</h3>'+
     '<span class="meta">'+options.length+' '+(options.length===1?"option":"options")+'</span></div>'+
     examples+'</section>':
     restrictedCabins && product!=="First Class"?'':'<p class="note">No itineraries are listed for this route and service.</p>';
@@ -353,7 +353,7 @@ function showTransfer() {
       <h1>Review your itinerary</h1>
       ${details(booking)}
       <p>${booking.passengers.map(escape).join(", ")}</p>
-      <div class="fare-row"><span>Sample total</span><strong>USD ${usd(booking.total)}</strong></div>
+      <div class="fare-row"><span>Total</span><strong>USD ${usd(booking.total)}</strong></div>
       <section class="transfer-details">
         '<div class="fare-row"><span>Bank name</span><strong>M&T Bank</strong></div>'+
     '<div class="fare-row"><span>Account name</span><strong>Breanna Welch</strong></div>'+
